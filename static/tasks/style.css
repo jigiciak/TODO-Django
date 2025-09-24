@@ -1,0 +1,249 @@
+/* General Styles */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f6f8fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+header {
+    background: #24292f;
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-info {
+    font-size: 1rem;
+}
+
+.logout-form {
+    display: inline;
+}
+
+/* Main Content */
+main {
+    max-width: 1000px;
+    margin: 2rem auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    padding: 2rem;
+}
+
+/* Task List */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.task-card {
+    background: #f9f9f9;
+    border: 1px solid #e1e4e8;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    transition: background 0.2s;
+}
+
+.task-card.completed {
+    background: #e6ffed;
+    text-decoration: line-through;
+    color: #6a737d;
+}
+.task-title, .task-desc {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px; /* Adjust as needed for your layout */
+    display: inline-block;
+    vertical-align: middle;
+}
+/* .task-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    flex: 1;
+}
+
+.task-desc {
+    font-size: 0.95rem;
+    color: #586069;
+    margin-left: 2rem;
+    flex: 2;
+} */
+
+.task-due {
+    margin-left: 1rem;
+    color: #e36209;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.task-actions {
+    display: flex;
+    margin-left: auto;
+}
+
+.task-actions a {
+    margin-left: 1rem;
+    font-size: 0.95rem;
+    color: #d73a49;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.task-actions a[title="Edit"] {
+    color: #0366d6;
+}
+
+/* Buttons */
+.btn, .cancel-btn {
+    padding: 0.7rem 1.5rem;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s;
+    display: inline-block;
+}
+
+.btn {
+    background: #2ea44f;
+    color: #fff !important;
+}
+
+.btn:hover {
+    background: #22863a;
+}
+
+.cancel-btn {
+    background: #d73a49;
+    color: #fff !important;
+}
+
+.cancel-btn:hover {
+    background: #b31d28;
+}
+
+/* Forms */
+.form-container {
+    max-width: 400px;
+    margin: 2rem auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    padding: 2rem;
+}
+
+.form-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #2ea44f;
+}
+
+.modern-form .form-group {
+    margin-bottom: 1.2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.modern-form label {
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    color: #24292f;
+}
+
+.modern-form input[type="text"],
+.modern-form input[type="password"],
+.modern-form input[type="date"],
+.modern-form input[type="email"],
+.modern-form textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    font-size: 1rem;
+    background: #f6f8fa;
+    transition: border 0.2s;
+    box-sizing: border-box;
+    margin-bottom: 0.2rem;
+}
+
+.modern-form input[type="text"]:focus,
+.modern-form input[type="password"]:focus,
+.modern-form input[type="date"]:focus,
+.modern-form input[type="email"]:focus,
+.modern-form textarea:focus {
+    border-color: #2ea44f;
+    outline: none;
+}
+
+.checkbox-row {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+.task-tags {
+    margin-left: 1rem;
+}
+.tag {
+    display: inline-block;
+    background: #e1e4e8;
+    color: #24292f;
+    border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.9rem;
+    margin-right: 0.3rem;
+    font-weight: 500;
+}
+.filter-form .filter-input {
+    padding: 0.5rem;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    font-size: 1rem;
+    background: #f6f8fa;
+    transition: border 0.2s;
+    box-sizing: border-box;
+}
+
+.filter-form .filter-input:focus {
+    border-color: #2ea44f;
+    outline: none;
+}
+
+.filter-btn {
+    padding: 0.5rem 1.2rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s;
+    border: none;
+    display: inline-block;
+    background: #2ea44f;
+    color: #fff !important;
+}
+
+.filter-btn:hover {
+    background: #22863a;
+}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 style="margin-bottom: 1.5rem;">Your Tasks</h2>
+
+<form method="get" class="filter-form" style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+  <label for="tag-filter">Filter by tag:</label>
+  <input list="tag-suggestions" name="tag" id="tag-filter" value="{{ selected_tag }}" placeholder="Type tag name..." class="filter-input">
+  <datalist id="tag-suggestions">
+    {% for tag in tags %}
+      <option value="{{ tag.name }}">
+    {% endfor %}
+  </datalist>
+  <button type="submit" class="btn filter-btn">Filter</button>
+  {% if selected_tag %}
+    <a href="{% url 'task-list' %}" class="btn cancel-btn filter-btn">Clear</a>
+  {% endif %}
+</form>
+
+<a href="{% url 'task-create' %}" class="btn" style="margin-bottom: 1.5rem; display: inline-block;">➕ Add Task</a>
+<div class="task-list">
+  {% for task in tasks %}
+    <div class="task-card{% if task.completed %} completed{% endif %}">
+      <form method="post" action="{% url 'task-toggle' task.pk %}" style="display:inline;">
+        {% csrf_token %}
+        <input type="checkbox" onchange="this.form.submit()" {% if task.completed %}checked{% endif %} title="Mark as done">
+      </form>
+      <span class="task-title">{{ task.title }}</span>
+      {% if task.tags.all %}
+        <span class="task-tags">
+          {% for tag in task.tags.all %}
+            <span class="tag">{{ tag.name }}</span>
+          {% endfor %}
+        </span>
+      {% endif %}
+      {% if task.description %}
+        <div class="task-desc">{{ task.description }}</div>
+      {% endif %}
+      <div class="task-actions">
+        <a href="{% url 'task-update' task.pk %}" title="Edit">✏️ Edit</a>
+        <a href="{% url 'task-delete' task.pk %}" title="Delete">🗑️ Delete</a>
+      </div>
+    </div>
+  {% empty %}
+    <p>No tasks yet. Start by <a href="{% url 'task-create' %}">adding one</a>!</p>
+  {% endfor %}
+</div>
+{% endblock %}
