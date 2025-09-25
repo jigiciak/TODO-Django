@@ -62,6 +62,10 @@ main {
     background: #ffe6e6;
     color: #6a737d;
 }
+.task-card.completed-late {
+    background: #fbffe6;
+    color: #6a737d;
+}
 .task-title, .task-desc {
     white-space: nowrap;
     overflow: hidden;
