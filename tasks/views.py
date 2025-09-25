@@ -6,6 +6,7 @@ from django.shortcuts import redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.views.generic import CreateView
+from django.utils import timezone
 from .models import Task, Tag
 from .forms import TaskForm
 
@@ -60,6 +61,10 @@ class TaskDeleteView(LoginRequiredMixin, DeleteView):
 def toggle_task_completion(request, pk):
     task = get_object_or_404(Task, pk=pk, user=request.user)
     task.completed = not task.completed
+    if task.completed:
+        task.completed_at = timezone.now()
+    else:
+        task.completed_at = None
     task.save()
     if task.completed and task.is_recurring:
         task.create_next_occurrence()

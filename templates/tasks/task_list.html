@@ -20,7 +20,10 @@
 <div class="task-list">
   {% now "Y-m-d" as today %}
   {% for task in tasks %}
-    <div class="task-card{% if task.completed %} completed {% endif %} {% if task.due_date and task.due_date|date:'Y-m-d' < today and not task.completed %}overdue{% endif %}">
+    <div class="task-card
+    {% if task.completed %} completed {% endif %}
+    {% if task.is_overdue %}overdue{% endif %}
+    {% if task.completed_late %}completed-late{% endif %}">
       <form method="post" action="{% url 'task-toggle' task.pk %}" style="display:inline;">
         {% csrf_token %}
         <input type="checkbox" onchange="this.form.submit()" {% if task.completed %}checked{% endif %} title="Mark as done">

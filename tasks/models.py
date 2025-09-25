@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 from datetime import timedelta
+from django.utils import timezone
 
 class Tag(models.Model):
     name = models.CharField(max_length=50, unique=True)
@@ -16,6 +17,7 @@ class Task(models.Model):
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
     completed = models.BooleanField(default=False)
+    completed_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     due_date = models.DateField(null=True, blank=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -56,23 +58,36 @@ class Task(models.Model):
         
         if self.recurrence_end_date and next_due_date > self.recurrence_end_date:
             return None
+        
         exists = Task.objects.filter(
             title=self.title,
             due_date=next_due_date,
             is_recurring=True,
             recurrence_interval=self.recurrence_interval,
         ).exists()
-        if exists:
-            return None
-        
-        new_task = Task.objects.create(
-            title=self.title,
-            description=self.description,
-            user=self.user,
-            due_date=next_due_date,
-            is_recurring=self.is_recurring,
-            recurrence_interval=self.recurrence_interval,
-            recurrence_end_date=self.recurrence_end_date
-        )
-        new_task.tags.set(self.tags.all())
-        return new_task
+
+        if not exists:
+            new_task = Task.objects.create(
+                title=self.title,
+                description=self.description,
+                user=self.user,
+                due_date=next_due_date,
+                is_recurring=self.is_recurring,
+                recurrence_interval=self.recurrence_interval,
+                recurrence_end_date=self.recurrence_end_date
+            )
+            new_task.tags.set(self.tags.all())
+            return new_task
+        return None
+    
+    @property
+    def is_overdue(self):
+        if self.due_date and not self.completed:
+            return self.due_date < timezone.now().date()
+        return False
+    
+    @property
+    def completed_late(self):
+        if self.completed and self.due_date and self.completed_at:
+            return self.completed_at.date() > self.due_date
+        return False
