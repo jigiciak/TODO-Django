@@ -61,6 +61,8 @@ def toggle_task_completion(request, pk):
     task = get_object_or_404(Task, pk=pk, user=request.user)
     task.completed = not task.completed
     task.save()
+    if task.completed and task.is_recurring:
+        task.create_next_occurrence()
     return redirect('task-list')
 
 class SignUpView(CreateView):

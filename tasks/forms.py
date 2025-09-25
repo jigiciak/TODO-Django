@@ -13,10 +13,22 @@ class TaskForm(forms.ModelForm):
         help_text='Comma-separated (e.g. work, personal, urgent)',
         widget=forms.TextInput(attrs={'placeholder': 'e.g. work, personal'})
     )
+    recurrence_end_date = forms.DateField(
+        required=False,
+        widget=forms.DateInput(attrs={'type': 'date'})
+    )
 
     class Meta:
         model = Task
-        fields = ['title', 'description', 'completed', 'due_date']
+        fields = [
+            'title',
+            'description',
+            'completed',
+            'due_date',
+            'is_recurring',
+            'recurrence_interval',
+            'recurrence_end_date'
+        ]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

@@ -18,8 +18,9 @@
 
 <a href="{% url 'task-create' %}" class="btn" style="margin-bottom: 1.5rem; display: inline-block;">➕ Add Task</a>
 <div class="task-list">
+  {% now "Y-m-d" as today %}
   {% for task in tasks %}
-    <div class="task-card{% if task.completed %} completed{% endif %}">
+    <div class="task-card{% if task.completed %} completed {% endif %} {% if task.due_date and task.due_date|date:'Y-m-d' < today and not task.completed %}overdue{% endif %}">
       <form method="post" action="{% url 'task-toggle' task.pk %}" style="display:inline;">
         {% csrf_token %}
         <input type="checkbox" onchange="this.form.submit()" {% if task.completed %}checked{% endif %} title="Mark as done">
@@ -31,6 +32,13 @@
             <span class="tag">{{ tag.name }}</span>
           {% endfor %}
         </span>
+      {% endif %}
+      {% if task.due_date %}
+        {% if task.due_date|date:'Y-m-d' < today and not task.completed %}
+          <span class="task-overdue">📅 {{ task.due_date|date:'M d, Y' }}</span>
+        {% else %}
+          <span class="task-due">📅 {{ task.due_date|date:'M d, Y' }}</span>
+        {% endif %}
       {% endif %}
       {% if task.description %}
         <div class="task-desc">{{ task.description }}</div>
